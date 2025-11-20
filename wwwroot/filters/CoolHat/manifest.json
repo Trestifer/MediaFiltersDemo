@@ -1,0 +1,18 @@
+{
+  "name": "Cool Hat",
+  "version": "1.0",
+  "type": "2d",
+  "anchor": "ears",
+  "anchorLandmarks": { "leftEye": 33, "rightEye": 263, "noseTip": 1 },
+
+  "scaleBy": "faceWidth",
+  "scaleMultiplier": 1.7,
+
+  "anchorOffset": { "x": 0, "y": -0.05 },
+
+  "spriteAnchorX": 0.50,
+  "spriteAnchorY": 0.9,
+
+  "assets": { "sprite": "assets/classic-black-top-hat-elegance-style.png" },
+  "preview": "preview.jpg"
+}

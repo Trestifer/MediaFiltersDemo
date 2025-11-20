@@ -1,0 +1,19 @@
+{
+  "name": "Cool Glasses",
+  "version": "1.0",
+  "type": "2d",
+  "anchor": "eyesmid",
+  "anchorLandmarks": { "leftEye": 33, "rightEye": 263, "noseTip": 1 },
+  "scaleBy": "faceWidth",
+  "scaleMultiplier": 1.4,
+  "anchorOffset": { "x": 0.05, "y": 0.05 },
+  "spriteAnchorY": 0.5,
+  "spriteAnchorX": 0.5,
+  "assets": { "sprite": "assets/glasses.png" },
+  "preview": "preview.jpg",
+  "controls": {
+    "opacity": { "min": 0.0, "max": 1.0, "default": 1.0 },
+    "tint": { "type": "color", "default": "#ffffff" },
+    "size": { "min": 0.6, "max": 1.4, "default": 1.0 }
+  }
+}

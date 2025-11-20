@@ -5,27 +5,34 @@ using MediaFiltersDemo.Models;
 namespace MediaFiltersDemo.Controllers;
 
 public class HomeController : Controller
-{
-    private readonly ILogger<HomeController> _logger;
-
-    public HomeController(ILogger<HomeController> logger)
     {
-        _logger = logger;
-    }
+        private readonly IWebHostEnvironment _env;
+        public HomeController(IWebHostEnvironment env) => _env = env;
 
-    public IActionResult Index()
-    {
-        return View();
-    }
+        public IActionResult Index()
+        {
+            return View();
+        }
 
-    public IActionResult Privacy()
-    {
-        return View();
-    }
+        [HttpGet]
+        public IActionResult GetFilters()
+        {
+            var basePath = Path.Combine(_env.WebRootPath, "filters");
+            if (!Directory.Exists(basePath)) return Json(new object[0]);
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            var dirs = Directory.GetDirectories(basePath)
+                .Select(d => Path.GetFileName(d))
+                .Where(n => !string.IsNullOrWhiteSpace(n))
+                .OrderBy(n => n)
+                .Select(name => new
+                {
+                    id = name,
+                    manifestUrl = $"/filters/{name}/manifest.json",
+                    previewUrl = System.IO.File.Exists(Path.Combine(basePath, name, "preview.jpg"))
+                                ? $"/filters/{name}/preview.jpg" : null
+                })
+                .ToList();
+
+            return Json(dirs);
+        }
     }
-}

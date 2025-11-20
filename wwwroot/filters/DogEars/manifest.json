@@ -1,0 +1,17 @@
+{
+  "name": "Dog Ears",
+  "version": "1.0",
+  "type": "2d",
+  "anchor": "nose",
+  "anchorLandmarks": { "noseTip": 1, "leftEye": 33, "rightEye": 263 },
+
+  "scaleBy": "faceWidth",
+  "scaleMultiplier": 1.28,
+
+  "anchorOffset": { "x": -0.08, "y": -0.62 },
+
+  "spriteAnchorY": 0.25,
+
+  "assets": { "sprite": "assets/pngegg.png" },
+  "preview": "preview.jpg"
+}

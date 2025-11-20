@@ -1,11 +1,11 @@
 ﻿@{
-    ViewData["Title"] = "Dog Ears Filter (Static Image)";
+    ViewData["Title"] = "Face Filter (Static Image)";
 }
 
-<h1>Dog Ears Filter (Static Image)</h1>
+<h1>Face Filter (Static Image)</h1>
 <p>
-    Choose a face photo, then click <b>Apply Dog Ears</b>.<br />
-    Processing is done in the browser.
+    Choose a face photo, then click <b>Apply Filter</b>.<br />
+    Processing is done in the browser (no server processing).
 </p>
 
 <style>
@@ -14,25 +14,113 @@
         padding: 15px;
         margin-bottom: 20px;
         border-radius: 6px;
-        max-width: 650px;
+        max-width: 900px;
     }
+    #canvas { width: 480px; height: auto; }
+    #filterRow { display:flex; gap:8px; align-items:center; margin-bottom:10px; }
 </style>
 
 <div class="panel">
+    <div id="filterRow">
+        <label for="filterSelect">Choose filter:</label>
+        <select id="filterSelect" style="min-width:260px;">
+            <option value="">Loading filters…</option>
+        </select>
+        <button id="loadFilterBtn">Load Selected Filter</button>
+        <span id="filterStatus" style="color:#666; margin-left:10px;"></span>
+    </div>
+
     <div>
         <label>Select image (face):</label><br />
         <input type="file" id="imgFile" accept="image/*" />
     </div>
 
     <div style="margin-top:10px;">
-        <button id="applyBtn">Apply Dog Ears</button>
+        <button id="applyBtn">Apply Filter</button>
     </div>
 
     <div style="margin-top:15px;">
-        <canvas id="canvas" style="max-width:100%; border:1px solid #ddd;"></canvas>
+        <canvas id="canvas" style="border:1px solid #ddd;"></canvas>
     </div>
+
+    <div id="log" style="margin-top:12px;color:#666;font-size:13px;"></div>
 </div>
 
 @section Scripts {
-    <script src="~/js/dogFilter.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@@tensorflow/tfjs-backend-webgl"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@@tensorflow-models/face-landmarks-detection"></script>
+
+  <!-- EXIF helper (reads orientation) -->
+  <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+
+  <script>
+    // Fetch /api/filters and populate the dropdown.
+    (async function() {
+      const select = document.getElementById('filterSelect');
+      const status = document.getElementById('filterStatus');
+      const loadBtn = document.getElementById('loadFilterBtn');
+
+      async function loadList() {
+        select.innerHTML = '<option value="">Loading filters…</option>';
+        try {
+          const res = await fetch("Home/GetFilters");
+          if (!res.ok) throw new Error('status ' + res.status);
+          const list = await res.json();
+          select.innerHTML = '';
+          if (!list || list.length === 0) {
+            select.innerHTML = '<option value="">(no filters)</option>';
+            status.textContent = '';
+            return;
+          }
+          list.forEach(f => {
+            // show name, store manifest url (use the API path returned)
+            const opt = document.createElement('option');
+            opt.value = f.manifestUrl || `/filters/${f.id}/manifest.json`;
+            opt.textContent = f.id;
+            select.appendChild(opt);
+          });
+          // select first entry by default
+          select.selectedIndex = 0;
+          // set the default selected manifest global so script uses it
+          window.selectedFilterManifest = select.value;
+          status.textContent = `Selected: ${select.options[select.selectedIndex].text}`;
+          // auto-load the first filter
+          if (window.selectFilter && typeof window.selectFilter === 'function') {
+            window.selectFilter(select.value);
+          }
+        } catch (err) {
+          select.innerHTML = '<option value="">(error loading)</option>';
+          status.textContent = 'Error loading filters';
+          console.error(err);
+        }
+      }
+
+      // when user explicitly loads a filter, set global and show status.
+      loadBtn.addEventListener('click', () => {
+        const v = select.value;
+        if (!v) return alert('Choose a filter first');
+        window.selectedFilterManifest = v;
+        // Call selectFilter to actually load the new filter
+        if (window.selectFilter && typeof window.selectFilter === 'function') {
+          window.selectFilter(v);
+          status.textContent = 'Loaded: ' + select.options[select.selectedIndex].text;
+        } else {
+          // otherwise set status and continue; dogFilterSimple will read window.selectedFilterManifest at init.
+          status.textContent = 'Selected: ' + select.options[select.selectedIndex].text;
+        }
+      });
+
+      // keep status in sync when user changes selection (no reload yet)
+      select.addEventListener('change', () => {
+        const idx = select.selectedIndex;
+        status.textContent = idx >= 0 ? ('Selected: ' + select.options[idx].text) : '';
+      });
+
+      await loadList();
+    })();
+  </script>
+
+  <!-- load your filter script (it will read window.selectedFilterManifest if present) -->
+  <script src="~/js/dogFilterSimple.js"></script>
 }

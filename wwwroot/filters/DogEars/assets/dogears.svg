@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- transparent background -->
+  <g transform="translate(400,120)">
+    <!-- left ear -->
+    <ellipse cx="-160" cy="-40" rx="90" ry="140" fill="#f6c8a8" stroke="#b6693a" stroke-width="8" transform="rotate(-20)"/>
+    <!-- right ear -->
+    <ellipse cx="160" cy="-40" rx="90" ry="140" fill="#f6c8a8" stroke="#b6693a" stroke-width="8" transform="rotate(20)"/>
+    <!-- inner left -->
+    <ellipse cx="-150" cy="-30" rx="45" ry="80" fill="#ffd6c2" transform="rotate(-20)"/>
+    <!-- inner right -->
+    <ellipse cx="150" cy="-30" rx="45" ry="80" fill="#ffd6c2" transform="rotate(20)"/>
+  </g>
+  <!-- optional cute nose (center) -->
+  <g transform="translate(400,300)">
+    <ellipse cx="0" cy="0" rx="28" ry="18" fill="#442" />
+  </g>
+</svg>

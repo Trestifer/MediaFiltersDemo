@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Filters Demo";
+}
+
+<h1>Filters Demo</h1>
+
+<div style="display:flex;gap:16px;align-items:flex-start;">
+  <div style="width:260px;">
+    <h3>Available filters</h3>
+    <div id="filtersList">Loading…</div>
+    <hr />
+    <div>
+      <label>Select source:</label><br />
+      <input type="file" id="imgFile" accept="image/*" /> <br /><br />
+      <button id="useCamBtn">Use Camera (live)</button>
+      <button id="applyBtn">Apply Selected Filter</button>
+    </div>
+  </div>
+
+  <div style="flex:1;">
+    <canvas id="displayCanvas" style="max-width:100%; border:1px solid #ddd;"></canvas>
+  </div>
+</div>
+
+@section Scripts {
+  <script src="https://cdn.jsdelivr.net/npm/@@tensorflow/tfjs-core"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@@tensorflow/tfjs-backend-webgl"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@@tensorflow-models/face-landmarks-detection"></script>
+  <script src="~/js/filterPlayer.js"></script>
+}

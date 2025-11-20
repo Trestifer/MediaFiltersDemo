@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Molly\\source\\repos\\MediaFiltersDemo\\MediaFiltersDemo.csproj": {}
+    "C:\\Users\\trest\\source\\repos\\MediaFiltersDemo\\MediaFiltersDemo.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Molly\\source\\repos\\MediaFiltersDemo\\MediaFiltersDemo.csproj": {
+    "C:\\Users\\trest\\source\\repos\\MediaFiltersDemo\\MediaFiltersDemo.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Molly\\source\\repos\\MediaFiltersDemo\\MediaFiltersDemo.csproj",
+        "projectUniqueName": "C:\\Users\\trest\\source\\repos\\MediaFiltersDemo\\MediaFiltersDemo.csproj",
         "projectName": "MediaFiltersDemo",
-        "projectPath": "C:\\Users\\Molly\\source\\repos\\MediaFiltersDemo\\MediaFiltersDemo.csproj",
-        "packagesPath": "C:\\Users\\Molly\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Molly\\source\\repos\\MediaFiltersDemo\\obj\\",
+        "projectPath": "C:\\Users\\trest\\source\\repos\\MediaFiltersDemo\\MediaFiltersDemo.csproj",
+        "packagesPath": "C:\\Users\\trest\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\trest\\source\\repos\\MediaFiltersDemo\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Molly\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\trest\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MediaFiltersDemo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eacec644ce39d05c800a73e9134dda4df6d70a8d")]
 [assembly: System.Reflection.AssemblyProductAttribute("MediaFiltersDemo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MediaFiltersDemo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
