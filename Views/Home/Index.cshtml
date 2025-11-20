@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Dog Ears Filter (Static Image)";
+}
+
+<h1>Dog Ears Filter (Static Image)</h1>
+<p>
+    Choose a face photo, then click <b>Apply Dog Ears</b>.<br />
+    Processing is done in the browser.
+</p>
+
+<style>
+    .panel {
+        border: 1px solid #ccc;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+        max-width: 650px;
+    }
+</style>
+
+<div class="panel">
+    <div>
+        <label>Select image (face):</label><br />
+        <input type="file" id="imgFile" accept="image/*" />
+    </div>
+
+    <div style="margin-top:10px;">
+        <button id="applyBtn">Apply Dog Ears</button>
+    </div>
+
+    <div style="margin-top:15px;">
+        <canvas id="canvas" style="max-width:100%; border:1px solid #ddd;"></canvas>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/dogFilter.js"></script>
+}
